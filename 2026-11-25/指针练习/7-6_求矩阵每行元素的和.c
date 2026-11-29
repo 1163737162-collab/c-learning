@@ -23,3 +23,23 @@ PTA 原题：https://pintia.cn/problem-sets/2125421768680599552/exam/problems/ty
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+int main()
+{
+    int m, n;
+    scanf("%d %d", &m, &n);
+    int a[m][n];
+
+    for (int (*p)[n] = a; p < a + m; p++)
+    {
+        int sum = 0;
+        for (int *q = *p; q < n + *p; q++)
+        {
+            scanf("%d", q);
+            sum += *q;
+        }
+        printf("%d\n",sum);
+    }
+
+    return 0;
+}

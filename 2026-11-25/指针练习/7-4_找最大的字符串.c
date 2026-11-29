@@ -22,3 +22,21 @@ Max is: pear
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+#include<string.h>
+int main ()
+{
+    char str[5][100];
+    for(int i = 0;i<5;i++)
+    {
+        scanf("%s",str[i]);
+    }
+    char *max = str[0];
+    for(int i = 1; i<5;i++)
+    {
+        if(strcmp(str[i],max)>0)
+        max = str[i];
+    }
+    printf("Max is: %s",max);
+    return 0;
+}

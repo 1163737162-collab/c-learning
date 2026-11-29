@@ -27,7 +27,16 @@ max=90.0, min=55.0, average=77.10
 float fun(float score[], int n, float *max, float *min)
 {
     // TODO：在这里完成函数。
-    return 0; // 占位返回值，请按题意修改。
+    float sum = 0;
+    for(int i = 0;i<n;i++)
+    {
+        sum += score[i];
+        if(score[i]>*max)
+        *max  = score[i];
+        else if(score[i]<*min)
+        *min = score[i];
+    }
+    return sum/n; // 占位返回值，请按题意修改。
 }
 // ===== 作答区结束 =====
 

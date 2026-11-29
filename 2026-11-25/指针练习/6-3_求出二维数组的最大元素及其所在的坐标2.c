@@ -38,7 +38,19 @@ max=97,row=3,col=2
 int find(int array[N][M], int *Row, int *Col)
 {
     // TODO：在这里完成函数。
-    return 0; // 占位返回值，请按题意修改。
+    
+    for(int i = 0;i<N;i++)
+    {
+        for(int j = 0;j<M;j++)
+        {
+            if(array[i][j]>array[*Row][*Col])
+            {
+                *Row = i;
+                *Col = j;
+            }
+        }
+    }
+    return array[*Row][*Col]; // 占位返回值，请按题意修改。
 }
 // ===== 作答区结束 =====
 

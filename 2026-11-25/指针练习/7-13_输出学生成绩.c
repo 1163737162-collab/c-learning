@@ -29,3 +29,17 @@ min = 85.00
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+int main()
+{
+    int N;scanf("%d",&N);
+    int *p=(int)malloc(N*sizeof(int));
+    for(int i = 0;i<N;i++)
+    {
+        scnaf("%d",p);
+        p++;
+    }
+
+
+    return 0;
+}

@@ -21,3 +21,28 @@ PTA 原题：https://pintia.cn/problem-sets/2125421768680599552/exam/problems/ty
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+int main ()
+{
+    int n;scanf("%d",&n);
+    double a[n];
+    for(double *p=a;p<a+n;p++)
+    scanf("%lf",p);
+    for(int i = 0;i<n-1;i++)
+    {
+        int flag = 1;
+        for(double *p =a;p<a+n-1-i;p++)
+        if(*p<*(p+1))
+        {
+            double temp = *p;
+            *p = *(p+1);
+            *(p+1) = temp;
+            flag = 0;
+        }
+        if(flag)
+        break;
+    }
+    for(double *p=a;p<a+n;p++)
+    printf("%.2f ",*p);
+    return 0;
+}

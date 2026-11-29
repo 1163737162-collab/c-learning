@@ -13,7 +13,7 @@ PTA 原题：https://pintia.cn/problem-sets/2125421768680599552/exam/problems/ty
 输入样例（已移除题面括号内说明）：
 
 3
-happy new year
+happy new year1
 7
 happy
 1
@@ -28,3 +28,32 @@ error input
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+#include <string.h>
+void strmcpy(char *s,char*t,int m);
+int main()
+{
+    int repeat;scanf("%d",&repeat);
+    getchar();
+    for(int i = 0;i<repeat;i++)
+    {
+        char t[100],s[100];if(fgets(t,100,stdin)==NULL)return 0;
+        t[strcspn(t,"\n")] = '\0';
+        int m = 0;scanf("%d",&m);
+        if(m<1||m>(int)strlen(t))
+        puts("error input");
+        else
+        {
+        strmcpy(s,t,m);
+        puts(s);
+        }
+    }
+    return 0;
+}
+void strmcpy(char*s,char*t,int m)
+{
+     t += m-1;
+    while(*s++=*t++)
+    {}
+
+}

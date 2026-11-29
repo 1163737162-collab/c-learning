@@ -36,3 +36,17 @@ int main(){
 */
 
 // TODO：在这里自行完成完整程序。
+#include<stdio.h>
+void swap(int *pa,int *pb){    //交换*pa和*pb
+    //请在此补充代码
+    int temp = *pb;
+    *pb = *pa;
+    *pa =temp;
+}
+int main(){
+    int a,b;
+    scanf("%d%d",&a,&b);
+    swap(&a,&b);
+    printf("%d %d",a,b);
+    return 0;
+}

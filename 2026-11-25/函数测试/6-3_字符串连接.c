@@ -27,6 +27,19 @@ asderet
 void fun(char s1[80], char s2[40])
 {
     // TODO：在这里完成函数。
+    // int i = 0;
+    // while(s1[i] !='\0')i++;
+    // int j = 0;
+    // do
+    // {
+    //     s1[i] = s2[j];
+    //     i++;
+    //     j++;
+    // } while (s2[j] !='\0');
+    // s2[j] = '\0';
+    int i = 0,j=0;
+    while(s1[i])i++;
+    while((s1[i++]=s2[j++])){;}
 }
 // ===== 作答区结束 =====
 

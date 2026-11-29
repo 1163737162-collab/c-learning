@@ -28,3 +28,26 @@ result: 2
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+void delchar(char* str,char c);
+int main()
+{
+
+    return 0;
+}
+void delchar(char* str,char c)
+{
+   char *p =str;
+   char *q = str;
+   while(*p)
+   {
+    if(*p!=c)
+    {
+        *q++=*p;
+    }
+    p++;
+   }
+   *q='\0';
+
+
+}

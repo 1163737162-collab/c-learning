@@ -25,3 +25,28 @@ year
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+#include <string.h>
+int main ()
+{
+    char *str[]={"Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"};
+    int repeat;scanf("%d",&repeat);
+    for(int i = 0;i<repeat;i++)
+    {
+        char flag[20];
+        scanf("%s",flag);
+        char**p;
+        for(p = str;p<str+7;p++)
+        {
+            if(strcmp(flag,*p)==0)
+            {
+                break;
+            }
+        }
+        if(p==str+7)
+        printf("-1\n");
+        else
+        printf("%d\n",(int)(p-str+1));
+    }
+    return 0;
+}

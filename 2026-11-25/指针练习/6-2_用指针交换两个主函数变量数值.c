@@ -30,6 +30,9 @@ a = 4, b = 3
 void swap(int *data1, int *data2)
 {
     // TODO：在这里完成函数。
+    int temp  = *data1;
+    *data1 = *data2;
+    *data2 = temp;
 }
 // ===== 作答区结束 =====
 

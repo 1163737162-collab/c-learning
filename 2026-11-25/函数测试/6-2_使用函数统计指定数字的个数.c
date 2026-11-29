@@ -22,13 +22,22 @@ Number of digit 2 in -21252: 3
 */
 
 #include <stdio.h>
+#include <stdlib.h>
+
 
 // 只需补写下面这个函数。当前函数体是占位框架，还没有实现题目要求。
 // ===== 作答区开始：提交 PTA 时只复制此处的函数 =====
-int CountDigit(int number, int digit)
+int CountDigit(int number,int digit)
 {
     // TODO：在这里完成函数。
-    return 0; // 占位返回值，请按题意修改。
+    int count = 0;
+    do
+    {
+        count +=(abs(number%10)==digit);
+        number /=10;
+    } while (number);
+    
+    return count; // 占位返回值，请按题意修改。
 }
 // ===== 作答区结束 =====
 

@@ -24,3 +24,20 @@ PTA 原题：https://pintia.cn/problem-sets/2125421768680599552/exam/problems/ty
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+int main ()
+{
+    int a[10];
+    for(int *p = a ;p<a+10;p++)
+    scanf("%d",p);
+    int max=*a,min = *a;
+    for(int *p= a;p<a+10;p++)//用指针移动
+    {
+        if(*p>max)
+        max = *p;
+        if(*p<min)
+        min = *p;
+    }
+    printf("%d\n",max - min);
+    return 0;
+}

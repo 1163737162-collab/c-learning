@@ -24,3 +24,28 @@ PTA 原题：https://pintia.cn/problem-sets/2125421768680599552/exam/problems/ty
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char a[3][100];
+    for(int i = 0;i<3;i++)
+    scanf("%s",a[i]);
+    for(int i = 0;i<2;i++)
+    {
+        for(int j = 0;j<2-i;j++)
+        {
+            if(strcmp(a[j],a[j+1])>0)
+            {
+                char temp[100];
+                strcpy(temp,a[j]);
+                strcpy(a[j],a[j+1]);
+                strcpy(a[j+1],temp);
+            }
+        }
+    }
+    for(int i = 0;i<3;i++)
+    puts(a[i]);
+
+    return 0;
+}

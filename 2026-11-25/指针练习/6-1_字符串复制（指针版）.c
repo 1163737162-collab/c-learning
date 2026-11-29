@@ -28,6 +28,8 @@ PTA 原题：https://pintia.cn/problem-sets/2125421768680599552/exam/problems/ty
 void mystrcpy(char* s1, const char* s2)
 {
     // TODO：在这里完成函数。
+    while(*s1++=*s2++)
+    {;}
 }
 // ===== 作答区结束 =====
 

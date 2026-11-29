@@ -32,7 +32,17 @@ PTA 原题：https://pintia.cn/problem-sets/2125456557698838528/exam/problems/ty
 double Fib(int index)
 {
     // TODO：在这里完成函数。
-    return 0; // 占位返回值，请按题意修改。
+    int a = 0;
+    int b = 1;
+    int c = index;
+    while(index>=2)
+    {
+        c = a + b;
+        a = b;
+        b = c;
+        index--;
+    }
+    return c; // 占位返回值，请按题意修改。
 }
 // ===== 作答区结束 =====
 
