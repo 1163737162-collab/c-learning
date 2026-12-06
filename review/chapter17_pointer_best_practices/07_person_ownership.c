@@ -32,20 +32,35 @@ int main(void)
     char name[] = "Alice";
 
     // TODO：创建并检查；改原数组，打印对象，再销毁对象。
-    (void)name;
+    struct Person*p = person_create(name,14);
+    printf("%s\n%d\n",p->name,p->age);
+    person_destroy(p);
+    p = NULL;
     return 0;
 }
 
 struct Person *person_create(const char *name, int age)
 {
     // TODO：两次分配、检查和复制。成功后把所有权交给调用者。
-    (void)name;
-    (void)age;
-    return NULL;
+    struct Person*p = malloc(sizeof(*p));if(!p)return NULL;
+    p->name = malloc(strlen(name)+1);
+    if(!p->name)
+    {
+        free(p);
+        return NULL;
+    }
+    strcpy(p->name,name);
+    p->age = age;
+    return p;
 }
 
 void person_destroy(struct Person *person)
 {
     // TODO：释放动态字符串和结构体。
-    (void)person;
+    if(person)
+    {
+        free(person->name);
+        free(person);
+    }
+
 }

@@ -16,17 +16,56 @@
 
 #include <stdio.h>
 
-// TODO：定义 Transform，再声明 apply_all。
-int twice(int value);
-int negate(int value);
+typedef int (*Transform)(int);
+
+int apply_all(Transform transform, int *dest, const int *src, size_t count);
+int twice(int a);
+int fan(int a);
+static void print_array(const char *label, const int *values, size_t count);
 
 int main(void)
 {
     int values[] = {-2, 0, 3};
     int results[3];
+    size_t count = sizeof(values) / sizeof(values[0]);
 
-    // TODO：完成两个回调和 apply_all，再调用和打印。
-    (void)values;
-    (void)results;
+    if (!apply_all(twice, results, values, count))
+        return 1;
+    print_array("翻倍：", results, count);
+
+    if (!apply_all(fan, results, values, count))
+        return 1;
+    print_array("相反数：", results, count);
+
+    print_array("原数组：", values, count);
     return 0;
+}
+
+int apply_all(Transform transform, int *dest, const int *src, size_t count)
+{
+    if (!transform || !dest || !src)
+        return 0;
+
+    for (size_t i = 0; i < count; i++)
+        dest[i] = transform(src[i]);
+
+    return 1;
+}
+
+int twice(int a)
+{
+    return 2 * a;
+}
+
+int fan(int a)
+{
+    return -a;
+}
+
+static void print_array(const char *label, const int *values, size_t count)
+{
+    printf("%s", label);
+    for (size_t i = 0; i < count; i++)
+        printf("%s%d", i == 0 ? "" : " ", values[i]);
+    putchar('\n');
 }

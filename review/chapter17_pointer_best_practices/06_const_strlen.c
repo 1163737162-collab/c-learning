@@ -19,16 +19,23 @@ size_t my_strlen(const char *text);
 
 int main(void)
 {
-    const char sample[] = "A\0B";
+    const char a1[] = "A\0B";
+    const char a2[] = "hello";
+    const char a3[] = "";
 
     // TODO：调用 my_strlen，打印三个测试结果。
-    (void)sample;
+    printf("%zu\n",my_strlen(a1));
+    printf("%zu\n",my_strlen(a2));
+    printf("%zu\n",my_strlen(a3));
     return 0;
 }
 
 size_t my_strlen(const char *text)
 {
     // TODO：用指针遍历，遇到第一个 '\0' 停止计数。
-    (void)text;
-    return 0;
+    size_t count = 0;
+    while(*text++)
+    count++;
+
+    return count;
 }

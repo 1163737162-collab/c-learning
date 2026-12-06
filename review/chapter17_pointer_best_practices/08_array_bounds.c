@@ -23,9 +23,12 @@ int main(void)
 {
     int values[] = {10, 20, 30, 40, 50};
     size_t count = sizeof values / sizeof values[0];
-
     // TODO：用 count 传给函数，测试四个范围。
-    (void)count;
+    int sum = 0;
+    if(try_sum_range(values,count,1,4,&sum))
+    printf("和为 %d\n",sum);
+    else
+    printf("计算失败\n");
     return 0;
 }
 
@@ -33,10 +36,14 @@ int try_sum_range(const int *values, size_t count,
                   size_t begin, size_t end, int *out)
 {
     // TODO：先检查边界，再计算区间和。不要访问下标 end。
-    (void)values;
-    (void)count;
-    (void)begin;
-    (void)end;
-    (void)out;
+    if(begin<=end&&end<=count&&values&&out)
+    {
+        int sum = 0;
+        for(size_t i = begin;i<end;i++)
+        sum += values[i];
+        *out = sum;
+        return 1;
+    }
+    else
     return 0;
 }

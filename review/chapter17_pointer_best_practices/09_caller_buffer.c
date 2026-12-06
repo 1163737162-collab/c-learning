@@ -16,25 +16,33 @@
 #include <string.h>
 
 int write_name(char *out, size_t capacity);
-
+void print(size_t count,char *out,int res);
 int main(void)
 {
     char enough[6];
     char small[5];
-
+    print(sizeof(enough),enough,write_name(enough,sizeof(enough)));
+    print(sizeof(small),small,write_name(small,sizeof(small)));
     // TODO：分别调用 write_name，用 sizeof 传入容量。
-    (void)enough;
-    (void)small;
+   
     return 0;
 }
 
 int write_name(char *out, size_t capacity)
 {
     const char name[] = "Alice";
-
+    if(!out||capacity<sizeof(name))return 0;
+    else
+    strcpy(out,name);
+    return 1;
     // TODO：检查容量后复制整个 name，函数返回后由 main 使用自己的数组。
-    (void)name;
-    (void)out;
-    (void)capacity;
+    
     return 0;
+}
+void print(size_t count,char *out,int res)
+{
+  if(res)
+  printf("容量 %zu: %s\n",count,out);
+  else
+  printf("容量 %zu: 空间不足\n",count);
 }
