@@ -32,8 +32,16 @@ int main(void)
     unsigned char left[] = {1, 2, 3, 4, 5, 6};
 
     // TODO：传入两个数组和相应的下标，验证移动结果。
-    (void)right;
-    (void)left;
+    move_within(right,2,0,4);
+    printf("向右:");
+    for(int i = 0;i<6;i++)
+    printf(" %d",right[i]);
+    printf("\n");
+    move_within(left,0,2,4);
+    printf("向左:");
+    for(int i = 0 ;i<6;i++)
+    printf(" %d",left[i]);
+    printf("\n");
     return 0;
 }
 
@@ -41,8 +49,18 @@ void move_within(unsigned char *data, size_t dest_index,
                  size_t src_index, size_t bytes)
 {
     // TODO：处理 0 字节，选择方向并复制。
-    (void)data;
-    (void)dest_index;
-    (void)src_index;
-    (void)bytes;
+
+   if(bytes==0)
+   return;
+   if(dest_index<src_index)
+    {
+        while(bytes--)
+            data[dest_index++]=data[src_index++];
+    }
+    else
+    {
+        while(bytes--)
+        data[dest_index+bytes]=data[src_index+bytes];
+    }
+    return;
 }

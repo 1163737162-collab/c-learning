@@ -26,7 +26,15 @@ int main(void)
     int left[] = {1, 2, 3, 4, 5, 6};
 
     // TODO：分别移动并打印两个数组。
-    (void)right;
-    (void)left;
+    memmove(right + 2,right,4 * sizeof(int));
+    printf("向右:");
+    for(int i = 0;i<6;i++)
+    printf(" %d",right[i]);
+    printf("\n");
+    memmove(left,left + 2,4*sizeof(int));
+    printf("向左:");
+    for(int i = 0;i<6;i++)
+    printf(" %d",left[i]);
+    printf("\n");
     return 0;
 }

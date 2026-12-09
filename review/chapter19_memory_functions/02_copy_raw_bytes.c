@@ -26,7 +26,9 @@ int main(void)
     unsigned char dest[] = {0xEE, 0xEE, 0xEE, 0xEE, 0xEE, 0xEE};
 
     // TODO：从 dest 下标 1 开始复制，再打印全部字节。
-    (void)src;
-    (void)dest;
+    memcpy(dest + 1, src, sizeof(src));
+    for(int i = 0;i<6;i++)
+    printf("%02X ",(unsigned int)dest[i]);
+    printf("\n");
     return 0;
 }

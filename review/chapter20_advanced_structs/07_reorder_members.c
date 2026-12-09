@@ -29,9 +29,29 @@ struct Scattered
 };
 
 // TODO：定义 struct Reordered。
+struct Reordered
+{
+    char start;
+    char end;
+    int number;
+};
 
 int main(void)
 {
     // TODO：对比两个结构体的布局和填充量。
+    printf("offsetof(struct Scattered, start) = %zu\n", offsetof(struct Scattered, start));
+    printf("offsetof(struct Scattered, number) = %zu\n", offsetof(struct Scattered, number));
+    printf("offsetof(struct Scattered, end) = %zu\n", offsetof(struct  Scattered, end));
+    printf("sizeof(struct Scattered) = %zu\n", sizeof(struct Scattered));
+    printf("_Alignof(struct Scattered) = %zu\n", _Alignof(struct Scattered));
+    printf("offsetof(struct Reordered, start) = %zu\n", offsetof(struct Reordered, start));
+    printf("offsetof(struct Reordered, end) = %zu\n", offsetof(struct Reordered, end));
+    printf("offsetof(struct Reordered, number) = %zu\n", offsetof(struct Reordered, number));
+    printf("sizeof(struct Reordered) = %zu\n", sizeof(struct Reordered));
+    printf("_Alignof(struct Reordered) = %zu\n", _Alignof(struct Reordered));
+    size_t scattered_padding = sizeof(struct Scattered) - (sizeof(char) + sizeof(int) + sizeof(char));
+    size_t reordered_padding = sizeof(struct Reordered) - (sizeof(char) + sizeof(int) + sizeof(char));
+    printf("Scattered 填充量 = %zu\n", scattered_padding);
+    printf("Reordered 填充量 = %zu\n", reordered_padding);
     return 0;
 }

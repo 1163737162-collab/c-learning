@@ -27,7 +27,19 @@ int main(void)
     const unsigned char b[] = {0x41, 0x00, 0x43};
 
     // TODO：比较前缀和两种顺序的整块数据。
-    (void)a;
-    (void)b;
+    int ret = memcmp(a,b,2);
+    if(ret<0)
+    printf("前 2 字节:<\n");
+    else if(ret==0)
+    printf("前 2 字节:=\n");
+    else
+    printf("前 2 字节:>\n");
+    ret = memcmp(a,b,3);
+    if(ret<0)
+    printf("前 3 字节:<\n");
+    else if(ret==0)
+    printf("前 3 字节:=\n");
+    else 
+    printf("前 3 字节:>\n");
     return 0;
 }

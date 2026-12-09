@@ -1,4 +1,4 @@
-i/*
+/*
 第 1 题　复制整数数组的一部分（讲义第 1～2 页）
 
 题目
@@ -24,7 +24,10 @@ int main(void)
     int dest[4] = {0};
 
     // TODO：复制前三项，检查返回值，打印四个元素。
-    (void)src;
-    (void)dest;
+    int *ret = memcpy(dest, src, 3 * sizeof(int));
+    for(int i = 0;i<4;i++)
+    printf("%d ",dest[i]);
+    if(ret==dest)
+    printf("\n返回值是目标地址\n");
     return 0;
 }

@@ -25,9 +25,16 @@ struct Student
 static const struct Student *top_student(const struct Student students[], size_t count)
 {
     // TODO：找出第一个最高分学生，返回它在数组里的地址。
-    (void)students;
-    (void)count;
+    const struct Student *top = NULL;
+    if (students == NULL || count == 0)
     return NULL;
+    top = &students[0];
+    for(size_t i = 1; i < count;i++)
+    {
+        if(students[i].score>top->score)
+        top = &students[i];
+    }
+    return top;
 }
 
 static void print_top(const struct Student *student)

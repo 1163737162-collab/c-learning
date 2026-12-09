@@ -30,16 +30,29 @@ int main(void)
     size_t length = sizeof(data);
 
     // TODO：分别测试成功和失败，观察数据和 length。
-    (void)data;
-    (void)length;
+    if(remove_prefix(data,&length,2))
+    {
+        printf("成功:");
+        for(int i = 0;i<length;i++)
+        printf("%02X ",data[i]);
+        printf("（长度 %zu）\n",length);
+    }
+    else
+    {
+        printf("失败:");
+        for(int i = 0;i<length;i++)
+        printf("%02X ",data[i]);
+        printf("（长度仍为 %zu）\n",length);
+    }
     return 0;
 }
 
 int remove_prefix(unsigned char *data, size_t *length, size_t skip)
 {
     // TODO：检查参数，计算剩余字节数，移动后更新长度。
-    (void)data;
-    (void)length;
-    (void)skip;
+    if(data==NULL||length==NULL||skip>*length)
     return 0;
+    memmove(data,data+skip,*length-skip);
+    *length=*length-skip;
+    return 1;
 }

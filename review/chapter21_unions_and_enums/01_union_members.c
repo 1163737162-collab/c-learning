@@ -17,9 +17,19 @@ temperature=23.5
 #include <stdio.h>
 
 // TODO：声明 union Value。
+union Value
+{
+    int count;
+    double temperature;
+};
 
 int main(void)
 {
     // TODO：初始化并打印 count，再写入和打印 temperature。
+    union Value v;
+    v.count = 42;
+    printf("count = %d\n",v.count);
+    v.temperature = 23.5;
+    printf("temperature = %.1f\n",v.temperature);
     return 0;
 }

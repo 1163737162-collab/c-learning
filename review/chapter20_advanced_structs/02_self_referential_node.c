@@ -21,13 +21,20 @@
 struct Node
 {
     int value;
-    // TODO：声明指向同类型节点的 next。
+    struct Node *next;
 };
 
 static void print_nodes(const struct Node *head)
 {
     // TODO：遍历并打印。
-    (void)head;
+    if(NULL==head)
+    return ;
+    const struct Node *p= head;
+    while(p!=NULL)
+    {                                           
+    printf("%d ",p->value);
+    p = p->next;
+    }
 }
 
 int main(void)
@@ -37,8 +44,8 @@ int main(void)
     struct Node third = {.value = 9};
 
     // TODO：把这三个节点接起来。
-    (void)second;
-    (void)third;
+    first.next = &second;
+    second.next = &third;
     print_nodes(&first);
     return 0;
 }

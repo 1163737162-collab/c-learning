@@ -30,15 +30,25 @@ int main(void)
     unsigned char dest[] = {1, 1, 1};
 
     // TODO：验证 0 字节复制、完整复制和返回地址。
-    (void)src;
-    (void)dest;
+    my_memcpy(dest, src, 0);
+    printf("复制 0 字节后:");
+    for(int i = 0; i < 3;i++)
+    printf("%02x ",dest[i]);
+    printf("\n");
+    unsigned  char * ret = my_memcpy(dest,src,sizeof(src));
+    printf("复制后:");
+    for(int i = 0;i<3;i++)
+    printf("%02x ",dest[i]);
+    printf("\n");
+    if(ret ==dest)
+    printf("返回值是目标地址");
     return 0;
 }
 
 void *my_memcpy(void *dest, const void *src, size_t bytes)
 {
-    // TODO：将地址转换为字节指针并逐字节复制。
-    (void)src;
-    (void)bytes;
+    void *ret = dest;
+    while(bytes--)
+    *(char*)ret = *(char*)src;
     return dest;
 }

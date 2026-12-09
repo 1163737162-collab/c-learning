@@ -18,14 +18,19 @@ second: (9, 5)
 #include <stdio.h>
 
 // TODO：改写为 typedef，并把别名设为 Point。
-struct Point
+typedef struct 
 {
     int x;
     int y;
-};
+}Point;
 
 int main(void)
 {
     // TODO：声明两个点，完成初始化、赋值、修改和打印。
+    Point first = {3,5};
+    Point second = first;
+    second.x = 9;
+    printf("first: (%d,%d)\n",first.x,first.y);
+    printf("second: (%d,%d)\n",second.x,second.y);
     return 0;
 }

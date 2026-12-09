@@ -35,6 +35,15 @@ struct Outer
 int main(void)
 {
     // TODO：打印两种结构体的成员偏移、大小和对齐值。
+    printf("offsetof(struct Inner, flag) = %zu\n", offsetof(struct Inner, flag));
+    printf("offsetof(struct Inner, value) = %zu\n", offsetof(struct Inner, value));
+    printf("sizeof(struct Inner) = %zu\n", sizeof(struct Inner));
+    printf("_Alignof(struct Inner) = %zu\n", _Alignof(struct Inner));
+    printf("offsetof(struct Outer, kind) = %zu\n", offsetof(struct Outer, kind));
+    printf("offsetof(struct Outer, inner) = %zu\n", offsetof(struct Outer, inner));
+    printf("offsetof(struct Outer, end) = %zu\n", offsetof(struct Outer, end));
+    printf("sizeof(struct Outer) = %zu\n", sizeof(struct Outer));   
+    printf("_Alignof(struct Outer) = %zu\n", _Alignof(struct Outer));
     // TODO：打印三项自查结果。
     return 0;
 }

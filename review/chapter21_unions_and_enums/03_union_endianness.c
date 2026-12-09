@@ -29,6 +29,7 @@ union Word
 {
     uint32_t number;
     // TODO：声明数组成员 bytes。
+    unsigned char bytes[sizeof(uint32_t)];
 };
 
 int main(void)

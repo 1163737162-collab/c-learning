@@ -27,10 +27,25 @@ struct Separate
 };
 
 // TODO：声明 union Shared。
+union Shared
+{
+    char label[5];
+    int number;
+};
 
 int main(void)
 {
     // TODO：创建两个对象，比较地址并打印结果。
+    struct Separate s = {0};
+    union Shared u = {0};
+    void *S_label = (void *)&s.label;
+    void *S_number = (void *)&s.number;
+    void *U_label = (void*)&u.label;
+    void *U_number = (void*)&u.number;
+    printf("&s.label = %p\n",S_label);
+    printf("&s.number = %p\n",S_number);
+    printf("&u.label = %p\n",U_label);
+    printf("&u.number = %p\n",U_number);
     // TODO：打印两种类型的大小、对齐值和自查结果。
     return 0;
 }

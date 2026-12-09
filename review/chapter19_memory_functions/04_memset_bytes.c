@@ -27,7 +27,11 @@ int main(void)
     unsigned char bytes[4] = {0};
 
     // TODO：对两个数组的指定范围填充值，再分别打印。
-    (void)text;
-    (void)bytes;
+    memset(text, '#' ,3);
+    printf("%s\n",text);
+    memset(bytes + 1, 0x5A, 2);
+    for(int i = 0;i<4;i++)
+    printf("%02X ",(unsigned int)bytes[i]);
+    printf("\n");   
     return 0;
 }

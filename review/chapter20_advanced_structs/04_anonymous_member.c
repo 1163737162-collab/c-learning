@@ -19,13 +19,18 @@ struct Device
 {
     int id;
     // TODO：声明包含 x 和 y 的匿名结构体成员。
+    struct 
+    {
+        int x;
+        int y;
+    };
+    
 };
 
 int main(void)
 {
     struct Device device = {0};
-
-    // TODO：初始化设备，修改 x，再打印编号和位置。
-    (void)device;
+    device = (struct Device){7,{8,4}};
+    printf("device %d: (%d, %d)",device.id,device.x,device.y);
     return 0;
 }
