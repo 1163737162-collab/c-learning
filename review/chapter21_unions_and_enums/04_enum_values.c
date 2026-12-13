@@ -24,10 +24,18 @@ enum JobStatus
 {
     JOB_IDLE,
     // TODO：补齐剩下的三个枚举常量。
+    JOB_RUNNING = 5,
+    JOB_CANCELLED = -1,
+    JOB_DONE    
+
 };
 
 int main(void)
 {
     // TODO：打印四个枚举常量的整数值。
+    printf("JOB_IDLE = %d\n",JOB_IDLE);
+    printf("JOB_RUNNING = %02x\n",JOB_RUNNING);
+    printf("JOB_CANCELLED = %d\n",JOB_CANCELLED);
+    printf("JOB_DONE = %d\n",JOB_DONE);
     return 0;
 }

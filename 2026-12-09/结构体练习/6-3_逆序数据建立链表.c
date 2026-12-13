@@ -15,20 +15,28 @@ struct ListNode
 };
 struct ListNode *createlist(void)
 {
-    struct ListNode *head = NULL;
-    
+   struct ListNode *head =NULL;
+   int value;
+   while((scanf("%d",&value)==1&&value!=-1))
+   {
+        struct ListNode * p = (struct ListNode*)malloc(sizeof(*p));
+        if(p == NULL) return NULL;
+        p->date = value;
+        p->next = head;
+        head = p;
+   }
+   return head;
 }
 
 static void print_and_free(struct ListNode *head)
 {
-    while (head != NULL)
+    while(head)
     {
-        struct ListNode *next = head->next;
-        printf("%d ", head->data);
-        free(head);
-        head = next;
+        struct ListNode*current = head;
+        printf("%d%s",head->date,head?" ":"");
+        head = head->next;
+        free(current);
     }
-    putchar('\n');
 }
 
 int main(void)

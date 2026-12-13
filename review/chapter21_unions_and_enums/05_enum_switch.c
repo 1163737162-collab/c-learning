@@ -15,7 +15,7 @@ unknown
 */
 
 #include <stdio.h>
-
+#include <string.h>
 enum Action
 {
     ACTION_SAVE,
@@ -28,6 +28,21 @@ static const char *action_name(enum Action action)
 {
     // TODO：根据 action 返回操作名称。
     (void)action;
+    switch(action)
+    {
+        case ACTION_SAVE:
+        return "save";
+        break;
+        case ACTION_LOAD:
+        return "load";
+        break;
+        case ACTION_EXIT:
+        return "exit";
+        break;
+        case ACTION_UNKNOWN:
+        return "unknow";
+        break;
+    }
     return "";
 }
 

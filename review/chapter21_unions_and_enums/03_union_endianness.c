@@ -35,7 +35,12 @@ union Word
 int main(void)
 {
     // TODO：检查 CHAR_BIT，再打印字节顺序并判断大小端。
-    union Word word = {.number = UINT32_C(0x01020304)};
-    (void)word;
+   //  union Word word = {.number = UINT32_C(0x01020304)};
+   //  (void)word;
+   //  for(int i = 0;i<4;i++)
+   //  printf("%02X ",(unsigned int)word.bytes[i]);
+   int n = 1;
+   char *p = (char *)&n;
+   printf("%02X",p[0]);
     return 0;
 }

@@ -22,3 +22,31 @@ min = 0
 */
 
 // TODO：在这里自行完成完整程序。
+#include <stdio.h>
+#include <stdlib.h>
+void max_min(int *max,int *min ,int *p,int n);
+int main()
+{
+    int n;scanf("%d",&n);
+    int *p = (int*)malloc(sizeof(int)*n);
+    if(p==NULL)return 1;
+    int *pp = p;
+    for(int  i = 0;i<n;i++,p++)
+    scanf("%d",p);
+    int max = *pp,min = *pp;
+    max_min(&max,&min,pp,n);
+    printf("max = %d\n",max);
+    printf("min = %d\n",min);
+    free(pp);
+    return 0;
+}
+void max_min(int *max,int *min,int *p,int n)
+{
+    for(int i = 0;i<n;i++,p++)
+    {
+        if(*p>*max)
+        *max = *p;
+        else if(*p<*min)
+        *min = *p;
+    }
+}

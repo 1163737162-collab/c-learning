@@ -14,17 +14,15 @@ struct Fraction
 
 int gcd(int a, int b)
 {
-    if (a < 0)
-        a = -a;
-    if (b < 0)
-        b = -b;
-    while (b != 0)
-    {
-        int r = a % b;
+   if(a<0)a=-a;
+   if(b<0)b=-b;
+   while(b)
+   {
+        int temp = a%b;
         a = b;
-        b = r;
-    }
-    return a;
+        b = temp;
+   }
+   return a;
 }
 
 int main(void)

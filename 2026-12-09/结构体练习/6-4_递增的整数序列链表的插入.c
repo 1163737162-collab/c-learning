@@ -19,74 +19,85 @@ struct Node
 };
 
 typedef PtrToNode List;
-
-List Insert(List L, ElementType X)
+List Insert(List L,ElementType x);
+List read(void);
+void print(List L);
+int main()
+{   
+    List L = (List)malloc(sizeof(*L));
+    L->Next = read();
+    int x;scanf("%d",&x);
+    Insert(L,x);
+    print(L->Next);
+    return 0;
+}
+void print(List L)
 {
-    PtrToNode prev = L;
-    while (prev->Next != NULL && prev->Next->Data < X)
-        prev = prev->Next;
+    if(!L)
+    return;
+    while(L)
+    {
+        printf("%d ",L->Data);
+        L = L->Next;
+    }
+}
+List read(void)
+{
+    // PtrToNode head = NULL,tail = NULL;
+    // int num = 0;scanf("%d",&num);
+    // for(int i = 0;i<num;i++)
+    // {
+    //     PtrToNode p =(PtrToNode)malloc(sizeof(*p));
+    //     if(p == NULL)
+    //     {
+    //         while(head)
+    //         {
+    //             PtrToNode temp = head;
+    //              head = head->Next;
+    //              free(temp);
+    //         }
+    //         return NULL;
+    //     }
+    //     int value;scanf("%d",&value);
+    //     p->Data = value;p->Next = NULL;
+    //     if(head==NULL)
+    //     {  
+    //          head=p;tail = p ;
+    //     }
+    //     else
+    //     {
+    //         tail->Next = p;tail = p;
+    //     }
+    // }
+    // return head;
+    struct Node dummy = {0,NULL};
+    PtrToNode head = &dummy,tail = &dummy;
+    int num;scanf("%d",&num);
+    for(int i = 0;i<num;i++)
+    {
+        PtrToNode p =(PtrToNode)malloc(sizeof(PtrToNode));
+        if(!p)
+        {
+            PtrToNode temp = head;
+            head = head->Next;
+            free(temp);
+        }
+        int value;scanf("%d",&value);
+        p->Data = value;p->Next = NULL;
+        tail->Next = p;tail = p;
+    }
+    return dummy.Next;
 
-    PtrToNode node = malloc(sizeof *node);
-    if (node == NULL)
-        return L;
-
-    node->Data = X;
-    node->Next = prev->Next;
-    prev->Next = node;
-
+}
+List Insert(List L,ElementType x)
+{
+    PtrToNode prv = L;
+    while(prv->Next != NULL && prv->Next->Data< x)
+    prv=prv->Next;
+    PtrToNode node = (PtrToNode)malloc(sizeof(*node));
+    if(node==NULL)return L;
+    node->Data = x;
+    node->Next = prv->Next;prv->Next = node;
     return L;
 }
 
-static void print_and_free(List head)
-{
-    while (head != NULL)
-    {
-        PtrToNode next = head->Next;
-        printf("%d ", head->Data);
-        free(head);
-        head = next;
-    }
-    putchar('\n');
-}
-
-int main(void)
-{
-    int count;
-    if (scanf("%d", &count) != 1 || count < 0)
-        return 1;
-
-    struct Node head = {0, NULL};
-    PtrToNode tail = &head;
-    for (int i = 0; i < count; i++)
-    {
-        ElementType value;
-        if (scanf("%d", &value) != 1)
-        {
-            print_and_free(head.Next);
-            return 1;
-        }
-
-        PtrToNode node = malloc(sizeof *node);
-        if (node == NULL)
-        {
-            print_and_free(head.Next);
-            return 1;
-        }
-
-        node->Data = value;
-        node->Next = NULL;
-        tail->Next = node;
-        tail = node;
-    }
-
-    ElementType value;
-    if (scanf("%d", &value) != 1)
-    {
-        print_and_free(head.Next);
-        return 1;
-    }
-
-    List result = Insert(&head, value);
-    print_and_free(result->Next);
-    return 0;
-}

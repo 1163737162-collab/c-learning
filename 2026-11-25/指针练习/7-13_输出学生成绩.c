@@ -30,16 +30,24 @@ min = 85.00
 
 // TODO：在这里自行完成完整程序。
 #include <stdio.h>
+#include <stdlib.h>
 int main()
 {
     int N;scanf("%d",&N);
-    int *p=(int)malloc(N*sizeof(int));
-    for(int i = 0;i<N;i++)
+    double *p = (double*)malloc(sizeof(double)*N);
+    if(p==NULL)return 1;
+    double avg = 0,max = 0,min = 100;
+    for(int i = 0;i<N;i++,p++)
     {
-        scnaf("%d",p);
-        p++;
+        scanf("%lf",p);
+        avg += *p/N;
+        if(min>*p)
+        min = *p;
+        if(max<*p)
+        max = *p;
     }
-
-
+    printf("average = %.2f\n",avg);
+    printf("max = %.2f\n",max);
+    printf("min = %.2f",min);
     return 0;
 }

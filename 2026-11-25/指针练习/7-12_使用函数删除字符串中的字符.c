@@ -29,25 +29,38 @@ result: 2
 
 // TODO：在这里自行完成完整程序。
 #include <stdio.h>
-void delchar(char* str,char c);
-int main()
+#include <string.h>
+void delchar(char *str,char c);
+int main ()
 {
-
+    int repeat;scanf("%d",&repeat);
+    getchar();
+    int  ch;
+    for(int i = 0;i<repeat;i++)
+    {
+        char str[100];fgets(str,sizeof(str),stdin);
+        if(strchr(str,'\n')==NULL)
+        while((ch=getchar()) != '\n'&&ch !=EOF)
+        {}
+        char c;scanf("%c",&c);
+        getchar();
+        delchar(str,c);
+        str[strcspn(str,"\n")]='\0';
+        puts(str);
+    }
     return 0;
 }
-void delchar(char* str,char c)
+void delchar (char *str,char c)
 {
-   char *p =str;
-   char *q = str;
-   while(*p)
-   {
-    if(*p!=c)
+    char *j = str;char *i = str;
+    while(*j)
     {
-        *q++=*p;
+        if(*j!=c)
+        {
+            *i = *j;
+            i++;
+        }
+        j++;
     }
-    p++;
-   }
-   *q='\0';
-
-
+    *i='\0';
 }

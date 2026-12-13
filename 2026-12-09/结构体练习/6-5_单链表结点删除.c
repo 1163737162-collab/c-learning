@@ -13,60 +13,79 @@ struct ListNode
     int data;
     struct ListNode *next;
 };
+typedef struct ListNode *PtrToNode;
 
 struct ListNode *readlist(void)
 {
+    // PtrToNode head = NULL;
+    // PtrToNode tail = NULL;
+    // int value;
+    // while(scanf("%d",&value)==1 && value != -1 )
+    // {
+    //     PtrToNode node = (PtrToNode)malloc(sizeof(*node));
+    //     if(node==NULL)
+    //     return NULL;
+    //     node->data = value;
+    //     node->next = NULL;
+    //     if(head==NULL)
+    //     head = node;
+    //     else
+    //     tail->next = node;
+    //     tail = node;
+    // }
+    // return head;
     struct ListNode dummy = {0, NULL};
-    struct ListNode *tail = &dummy;
+    PtrToNode head = &dummy, tail = &dummy;
     int value;
-
     while (scanf("%d", &value) == 1 && value != -1)
     {
-        struct ListNode *node = malloc(sizeof *node);
+        PtrToNode node = (PtrToNode)malloc(sizeof(*node));
         if (node == NULL)
-            return dummy.next;
-
+        {
+            head = dummy.next;
+            while (head)
+            {
+                PtrToNode temp = head->next;
+                head = head->next;
+                free(temp);
+            }
+            return NULL;
+        }
         node->data = value;
-        node->next = NULL;
-        tail->next = node;
+        node->next = NULL;tail->next = node;
         tail = node;
     }
-
     return dummy.next;
 }
 
 struct ListNode *deletem(struct ListNode *L, int m)
 {
     struct ListNode dummy = {0, L};
-    struct ListNode *prev = &dummy;
-
-    while (prev->next != NULL)
+    PtrToNode prv = &dummy;
+    while (prv->next != NULL)
     {
-        struct ListNode *node = prev->next;
-        if (node->data == m)
+        PtrToNode del = prv->next;
+        if (del->data == m)
         {
-            prev->next = node->next;
-            free(node);
+            prv->next = del->next;
+            free(del);
         }
         else
-        {
-            prev = node;
-        }
+            prv = prv->next;
     }
-
     return dummy.next;
 }
 
 static void print_and_free(struct ListNode *head)
 {
-    while (head != NULL)
+    while (head)
     {
-        struct ListNode *next = head->next;
-        printf("%d ", head->data);
-        free(head);
-        head = next;
+        PtrToNode current = head;
+        printf("%d%s", head->data, head->next ? " " : "");
+        head = head->next;
+        free(current);
     }
-    putchar('\n');
+    printf("\n");
 }
 
 int main(void)
