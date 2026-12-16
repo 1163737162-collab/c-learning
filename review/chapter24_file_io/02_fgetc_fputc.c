@@ -29,8 +29,11 @@ int main(void)
 
     const char input[] = "A\nB";
     size_t count = 0;
-    (void)input;
-    (void)count;
+    for (int i = 0; input[i] != '\0';i++)
+    fputc(input[i],file);
+    rewind(file);
+    int ch;
+    ch
 
     // TODO：逐字符写入并回到开头，逐字符读取，最后报告数量。
     return fclose(file) == 0 ? 0 : 1;

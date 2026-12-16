@@ -2,13 +2,12 @@
 第 1 题　练习打开、覆盖和追加（讲义第 4～9 页）
 
 题目
-1. 把命令行传入的路径作为练习文件。用 "w" 模式写入 "first\n"，关闭文件。
-2. 重开同一个路径，用 "a" 模式写入 "second\n"，再关闭。
+1. 用 "w" 模式打开 "test.txt"，写入 "first\n"，关闭文件。
+2. 用 "a" 模式重新打开 "test.txt"，写入 "second\n"，再关闭。
 3. 最后用 "r" 模式打开并打印文件内容。每次打开都检查是否成功，使用完都关闭。
-4. "w" 会清空同名文件。用 README 里新建的临时路径做练习。
 
-示例输入
-运行时传一个新建临时目录下的 notes.txt 路径。
+运行方式
+直接运行，不需要输入。test.txt 位于程序的工作目录，每次用 "w" 打开都会清空原内容。
 
 预期输出
 first
@@ -20,16 +19,39 @@ second
 
 #include <stdio.h>
 
-int main(int argc, char *argv[])
+int main(void)
 {
-    if (argc != 2)
+    FILE *fp = fopen("test.txt", "w");
+    if(fp == NULL)
     {
-        fprintf(stderr, "用法：%s 临时文件路径\n", argv[0]);
+        perror("fopen");
         return 1;
     }
-    const char *path = argv[1];
-
-    // TODO：分三次打开同一路径，分别覆盖、追加、读取。
-    (void)path;
+    fputs("first\n",fp);
+    // TODO：检查第一行的换行并关闭文件，再分别用 "a" 追加、用 "r" 读取并打印。
+    fclose(fp);fp = NULL;
+    fp = fopen("test.txt","a");
+    if(fp == NULL)
+    {
+        perror("fopen");
+        return 1;
+    }
+    fputs("second\n",fp);
+    fclose(fp);fp = NULL;
+    fp = fopen("test.txt","r");
+    if(fp == NULL)
+    {
+        perror("fopen");
+        return 1;
+    }
+    // int ch;
+    // while ((ch = fgetc(fp)) != EOF)
+    // putchar(ch);
+    // char str[100];
+    // while(fgets(str,sizeof(str),fp))
+    // fputs(str,stdout);
+    char str[100];
+    while(fscanf(fp,"%99s",str)==1)
+    printf("%s\n",str);
     return 0;
 }

@@ -15,17 +15,17 @@
 | [09](09_flush_prompt.c) | 刷新输出后再读取输入 | 4～5、28～29 |
 | [10](10_contact_file_extra.c) | 通讯录的文件保存与重读（可选） | 29～30 |
 
-在 VS Code 终端切到本目录，一次编译一道题。第 01 题把练习数据写到刚刚创建的临时目录。
+第 01 题直接在 VS Code 中编译运行即可，无需传参。程序在工作目录中创建或覆盖 test.txt。也可以在本目录的终端中运行：
+
+~~~sh
+clang -std=c17 -Wall -Wextra -Wpedantic 01_open_modes.c -o 01
+./01
+~~~
+
+第 02 至 08 题用 tmpfile 创建临时文件，直接运行对应程序即可。第 09、10 题的终端示例共用一个临时目录。第 09 题可以在终端输入一行，也可用管道测试。
 
 ~~~sh
 build_dir=$(mktemp -d /tmp/ch24-build.XXXXXX)
-clang -std=c17 -Wall -Wextra -Wpedantic 01_open_modes.c -o "$build_dir/01"
-"$build_dir/01" "$build_dir/notes.txt"
-~~~
-
-第 02 至 08 题用 tmpfile 创建临时文件，直接运行对应程序即可。第 09 题可以在终端输入一行，也可用管道测试。
-
-~~~sh
 clang -std=c17 -Wall -Wextra -Wpedantic 09_flush_prompt.c -o "$build_dir/09"
 printf 'hello\n' | "$build_dir/09"
 ~~~
