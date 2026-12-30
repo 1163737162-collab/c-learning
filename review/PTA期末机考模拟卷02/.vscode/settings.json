@@ -1,0 +1,7 @@
+{
+  "files.exclude": {
+    ".cases.json": true,
+    "__pycache__": true
+  },
+  "editor.inlineSuggest.enabled": false
+}

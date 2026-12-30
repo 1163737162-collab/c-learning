@@ -1,0 +1,4 @@
+{
+    "files.exclude": { ".samples": true },
+    "files.encoding": "utf8"
+}
